@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animal Kingdom Explorer</title>
+
+<style>
+/* GLOBAL BACKGROUND – NATURE THEME */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #9f66ea, #3a33b5);
+    color: #1f2933;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #facc15;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 42px;
+}
+
+/* NAV */
+nav {
+    background: #020617;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    margin: 0;
+}
+
+nav li {
+    margin: 0 25px;
+    cursor: pointer;
+    color: #5eead4;
+    font-size: 18px;
+}
+
+nav li:hover {
+    color: #facc15;
+}
+
+/* CARD */
+.card {
+    background: linear-gradient(135deg, #ffffff, #ecfeff, #cffafe);
+    padding: 30px;
+    margin: 30px auto;
+    width: 85%;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* HEADINGS */
+h2 {
+    color: #065f46;
+    font-size: 30px;
+    border-bottom: 3px solid #22c55e;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* IMAGE GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* FORM */
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+    color: #064e3b;
+}
+
+input, select, textarea {
+    width: 95%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+}
+
+fieldset {
+    border: 2px solid #16a34a;
+    padding: 20px;
+    border-radius: 15px;
+    background: #ecfdf5;
+}
+
+legend {
+    font-weight: bold;
+    color: #065f46;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: linear-gradient(to right, #22c55e, #16a34a);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Z-INDEX DEMO */
+#zbox1, #zbox2 {
+    position: absolute;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+}
+
+#zbox1 {
+    background: #dc2626;
+    top: 120px;
+    left: 40px;
+    z-index: 1;
+}
+
+#zbox2 {
+    background: #16a34a;
+    top: 150px;
+    left: 80px;
+    z-index: 2;
+}
+
+/* CANVAS */
+canvas {
+    border: 4px solid #064e3b;
+    background: #f0fdf4;
+    border-radius: 12px;
+}
+
+/* FOOTER */
+footer {
+    background: #020617;
+    color: #e5e7eb;
+    text-align: center;
+    padding: 20px;
+    font-size: 15px;
+}
+/* IMAGE HOVER ANIMATION */
+.gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 Animal Kingdom Explorer</h1>
+    <p>Protect Wildlife • Preserve Nature • Educate the World</p>
+</header>
+
+<nav>
+<ul>
+    <li onclick="showSection('info')">Wildlife</li>
+    <li onclick="showSection('form')">Survey</li>
+    <li onclick="showSection('draw')">Draw</li>
+</ul>
+</nav>
+
+<!-- WILDLIFE -->
+<section id="info" class="card">
+<h2 onmouseover="highlight(this)" onmouseout="normal(this)">
+🌍 Wildlife & Conservation
+</h2>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHdoaXRlJTIwd29sZnxlbnwwfHwwfHx8MA%3D%3D">
+<img src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGlvbnxlbnwwfHwwfHx8MA%3D%3D">
+<img src="https://images.unsplash.com/photo-1597953601374-1ff2d5640c85?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGFuZGF8ZW58MHx8MHx8fDA%3D">
+</div>
+
+<p>
+Wildlife conservation protects animals and their habitats from extinction.
+Deforestation, climate change, and pollution are major threats to biodiversity.
+</p>
+
+<ul>
+<li>Tigers – Habitat loss</li>
+<li>Elephants – Poaching</li>
+<li>Polar Bears – Melting ice</li>
+<li>Sea Turtles – Plastic waste</li>
+</ul>
+
+<h2>🌱 Why Conservation Matters</h2>
+<ul>
+<li>Maintains ecological balance</li>
+<li>Prevents extinction</li>
+<li>Preserves ecosystems</li>
+<li>Protects future generations</li>
+</ul>
+
+<div id="zbox1">Save Animals</div>
+<div id="zbox2">Protect Nature</div>
+</section>
+
+<!-- FORM -->
+<section id="form" class="card" style="display:none">
+<h2>📝 Animal Conservation Survey</h2>
+
+<form>
+<fieldset>
+ <legend>Share Your Opinion</legend>
+
+            <label>Favorite Animal</label>
+            <input type="text" id="animal" placeholder="Eg: Tiger, Elephant">
+
+<label>Preferred Habitat</label>
+<select id="habitat">
+<option>Forest</option>
+<option>Ocean</option>
+<option>Grassland</option>
+<option>Desert</option>
+<option>Arctic</option>
+</select>
+
+<label>Animal Type</label>
+<input type="radio" name="type" value="Wild" id="wild">
+<label for="wild">Wild</label>
+
+<input type="radio" name="type" value="Domestic" id="domestic">
+<label for="domestic">Domestic</label>
+
+<label>Why protect animals?</label>
+<input type="checkbox"> Biodiversity<br>
+<input type="checkbox"> Ecological Balance<br>
+<input type="checkbox"> Prevent Extinction
+
+<label>Select endangered animals</label>
+<select id="endangered" multiple size="3">
+<option>Tiger</option>
+<option>Elephant</option>
+<option>Panda</option>
+<option>Rhino</option>
+</select>
+
+<label>Your Thoughts on Conservation</label>
+            <textarea placeholder="Write a few lines..."></textarea>
+
+            <button type="button" onclick="submitForm()">Submit Response</button>
+        </fieldset>
+</form>
+
+<p id="result"></p>
+</section>
+
+<!-- DRAW -->
+<section id="draw" class="card" style="display:none">
+<h2>🎨 Draw Animals & Nature</h2>
+
+<select onchange="drawChoice(this.value)">
+<option value="">-- Select Drawing --</option>
+<option value="paw">Animal Paw 🐾</option>
+<option value="fish">Fish 🐟</option>
+<option value="butterfly">Butterfly 🦋</option>
+<option value="tree">Tree 🌳</option>
+</select>
+
+<br><br>
+<canvas id="myCanvas" width="420" height="260"></canvas>
+</section>
+
+<footer>
+🌱 Small Actions Save Big Lives | Web Programming Mini Project
+</footer>
+
+<script>
+function showSection(id) {
+    info.style.display = form.style.display = draw.style.display = "none";
+    document.getElementById(id).style.display = "block";
+}
+
+function submitForm() {
+    result.innerHTML =
+    "Thank you for supporting <b>" + animal.value +
+    "</b> conservation in <b>" + habitat.value + "</b> habitats 🌍";
+}
+
+function highlight(x){ x.style.color="#dc2626"; }
+function normal(x){ x.style.color="#065f46"; }
+
+/* EVENT LISTENER + FOR LOOP */
+document.addEventListener("DOMContentLoaded", function(){
+    var items = endangered.options;
+    for(var i=0;i<items.length;i++){
+        items[i].addEventListener("mouseover", function(){
+            this.style.backgroundColor="#bbf7d0";
+        });
+    }
+});
+
+/* IMPROVED DRAWINGS */
+function drawChoice(type){
+    var c = myCanvas;
+    var ctx = c.getContext("2d");
+    ctx.clearRect(0,0,c.width,c.height);
+
+    if(type==="paw"){
+        ctx.fillStyle="#374151";
+        ctx.beginPath();
+        ctx.arc(210,150,45,0,2*Math.PI);
+        ctx.fill();
+        for(let i=0;i<4;i++){
+            ctx.beginPath();
+            ctx.arc(160+i*30,95,15,0,2*Math.PI);
+            ctx.fill();
+        }
+    }
+    else if(type==="fish"){
+        ctx.fillStyle="#0ea5e9";
+        ctx.beginPath();
+        ctx.ellipse(210,130,70,35,0,0,2*Math.PI);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(280,130);
+        ctx.lineTo(330,100);
+        ctx.lineTo(330,160);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle="black";
+        ctx.beginPath();
+        ctx.arc(185,120,5,0,2*Math.PI);
+        ctx.fill();
+    }
+    else if(type==="butterfly"){
+        ctx.fillStyle="#a855f7";
+        ctx.beginPath();
+        ctx.arc(170,130,40,0,2*Math.PI);
+        ctx.arc(250,130,40,0,2*Math.PI);
+        ctx.fill();
+        ctx.fillStyle="#000";
+        ctx.fillRect(205,100,10,80);
+    }
+    else if(type==="tree"){
+        ctx.fillStyle="#92400e";
+        ctx.fillRect(195,140,30,70);
+        ctx.fillStyle="#16a34a";
+        ctx.beginPath();
+        ctx.arc(210,120,50,0,2*Math.PI);
+        ctx.fill();
+    }
+}
+</script>
+
+</body>
+</html>
